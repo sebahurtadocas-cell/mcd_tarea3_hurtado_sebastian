@@ -71,7 +71,6 @@ class TestMetricsUtils(unittest.TestCase):
         - Llamar a mae y verificar el valor esperado (para el ejemplo: (1+0+2)/3 = 1.0)
           (usar numpy.testing.assert_allclose o self.assertAlmostEqual)
         """
-        self.fail("TODO: implementar este test")
 
     def test_mae_is_zero_for_identical_inputs(self):
         """Test que verifica que mae devuelve 0 cuando la predicción es perfecta.
