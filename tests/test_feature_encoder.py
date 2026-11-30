@@ -163,7 +163,10 @@ class TestFeatureEncoder(unittest.TestCase):
         - Llamar a bin_numeric con col="name", edges=[0, 1], labels=["x"]
         - Verificar que se lanza un TypeError (usar self.assertRaises)
         """
-        self.fail("TODO: implementar este test")
+        df = make_sample_df()
+        encoder = FeatureEncoder()
+
+        self.assertRaises(TypeError, encoder.bin_numeric, df, col="name", edges=[0, 1], labels=["x"])
 
     def test_bin_numeric_does_not_modify_original_dataframe(self):
         """Test que verifica que bin_numeric devuelve una copia y no altera el
@@ -176,8 +179,14 @@ class TestFeatureEncoder(unittest.TestCase):
           (usar pandas.testing.assert_frame_equal)
         - Verificar que "age_bin" NO está en las columnas del original (usar self.assertNotIn)
         """
-        self.fail("TODO: implementar este test")
+        df = make_sample_df()
+        encoder = FeatureEncoder()
+        df_copy = df.copy()
 
+        result = encoder.bin_numeric(df, col="age", edges=[0, 18, 65, 120], labels=["young", "adult", "senior"])
+
+        pd.testing.assert_frame_equal(df, df_copy)
+        self.assertNotIn("age_bin", df.columns)
 
 if __name__ == "__main__":
     unittest.main()
