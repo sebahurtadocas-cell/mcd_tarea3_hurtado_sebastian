@@ -151,7 +151,11 @@ class TestMetricsUtils(unittest.TestCase):
         - Llamar a confusion_matrix con labels=["a", "b"]
         - Verificar que se lanza un ValueError (usar self.assertRaises)
         """
-        self.fail("TODO: implementar este test")
+        y_true = ["a", "b"]
+        y_pred = ["a", "c"]
+        metrics = MetricsUtils()
+
+        self.assertRaises(ValueError, metrics.confusion_matrix, y_true, y_pred, labels=["a", "b"])
 
 
 if __name__ == "__main__":
