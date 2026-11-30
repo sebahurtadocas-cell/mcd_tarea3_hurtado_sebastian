@@ -2,7 +2,7 @@ import unittest
 
 import pandas as pd
 import pandas.testing as pdt
-import numpy as np
+import numpy 
 
 from src.feature_encoder import FeatureEncoder
 
@@ -70,6 +70,8 @@ class TestFeatureEncoder(unittest.TestCase):
         - Verificar que cada fila suma exactamente 1 en las columnas indicadoras
           (usar numpy.testing.assert_array_equal o comparar con una lista con self.assertEqual)
         """
+
+        import numpy
         df = make_sample_df()
         encoder = FeatureEncoder()
 
@@ -126,7 +128,10 @@ class TestFeatureEncoder(unittest.TestCase):
           (falta "BOG")
         - Verificar que se lanza un ValueError (usar self.assertRaises)
         """
-        self.fail("TODO: implementar este test")
+        df = make_sample_df()
+        encoder = FeatureEncoder()
+        
+        self.assertRaises(ValueError, encoder.label_encode, df, "city", mapping={"SCL": 0, "LPZ": 1})
 
     def test_bin_numeric_assigns_expected_labels(self):
         """Test que verifica que bin_numeric agrega la columna de intervalos correcta.
