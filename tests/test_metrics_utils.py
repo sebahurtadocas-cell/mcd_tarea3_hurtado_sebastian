@@ -1,6 +1,7 @@
 import os
 import unittest
 
+
 import numpy as np
 import numpy.testing as npt
 
@@ -104,7 +105,15 @@ class TestMetricsUtils(unittest.TestCase):
         - Llamar a accuracy y verificar que el resultado es 0.75 (usar self.assertAlmostEqual)
         - Verificar que el resultado está en el rango [0, 1] (usar self.assertGreaterEqual y self.assertLessEqual)
         """
-        self.fail("TODO: implementar este test")
+        y_true = [10, 13, 4, 2]
+        y_pred = [10, 13, 4, 3]
+        metrics = MetricsUtils()
+
+        result = metrics.accuracy(y_true, y_pred)
+
+        self.assertAlmostEqual(result, 0.75)
+        self.assertGreaterEqual(result, 0.0)
+        self.assertLessEqual(result, 1.0)
 
     def test_accuracy_raises_for_empty_inputs(self):
         """Test que verifica que accuracy lanza ValueError con secuencias vacías.
