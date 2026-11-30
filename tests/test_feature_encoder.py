@@ -183,6 +183,7 @@ class TestFeatureEncoder(unittest.TestCase):
         encoder = FeatureEncoder()
         df_copy = df.copy()
 
+
         result = encoder.bin_numeric(df, col="age", edges=[0, 18, 65, 120], labels=["young", "adult", "senior"])
 
         pd.testing.assert_frame_equal(df, df_copy)
