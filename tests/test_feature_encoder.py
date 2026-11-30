@@ -2,6 +2,7 @@ import unittest
 
 import pandas as pd
 import pandas.testing as pdt
+import numpy as np
 
 from src.feature_encoder import FeatureEncoder
 
@@ -83,7 +84,7 @@ class TestFeatureEncoder(unittest.TestCase):
 
         # Verificar que cada fila suma exactamente 1
         row_sums = result[indicator_cols].sum(axis=1).to_numpy()
-        np.testing.assert_array_equal(row_sums, np.ones(len(df), dtype=int))
+        numpy.testing.assert_array_equal(row_sums, numpy.ones(len(df), dtype=int))
 
     def test_one_hot_raises_keyerror_for_unknown_column(self):
         """Test que verifica que one_hot lanza KeyError con una columna inexistente.
@@ -108,7 +109,12 @@ class TestFeatureEncoder(unittest.TestCase):
         - Construir la Serie esperada: BOG->0, LPZ->1, SCL->2, con name="city_code" y dtype int64
         - Comparar con pandas.testing.assert_series_equal
         """
-        self.fail("TODO: implementar este test")
+        df = make_sample_df()
+        encoder = FeatureEncoder()
+
+        result = encoder.label_encode(df, "city")
+        expected = pd.Series([2, 1, 2, 0], index=df.index, name="city_code", dtype="int64")
+        pdt.assert_series_equal(result, expected)
 
     def test_label_encode_raises_valueerror_for_unseen_category(self):
         """Test que verifica que label_encode lanza ValueError cuando el mapping
